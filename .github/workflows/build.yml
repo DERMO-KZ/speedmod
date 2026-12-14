@@ -1,0 +1,21 @@
+name: Build dylib
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          xcrun -sdk iphoneos clang -arch arm64 -dynamiclib \
+            -miphoneos-version-min=14.0 -O2 \
+            -install_name @executable_path/Frameworks/SpeedMod.dylib \
+            -o SpeedMod.dylib SpeedMod.c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpeedMod
+          path: SpeedMod.dylib
